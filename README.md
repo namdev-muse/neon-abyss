@@ -36,8 +36,17 @@ A 3D neon **turn-based dungeon crawler** built with Three.js. Step one cell at a
 | 1 | First Descent | 1 | 1 chaser | 6 | 13 |
 | 2 | Crossfire | 2 | 1 chaser, 1 sentry, spikes | 5 | 18 |
 | 3 | The Deep | 3 | 2 chasers, 1 sentry, spikes | 5 | 28 |
+| 4 | Switchbacks | 2 | 2 chasers | 5 | 33 |
+| 5 | Twin Lanes | 3 | 1 chaser, 2 sentries | 5 | 37 |
+| 6 | The Pack | 4 | 2 chasers, 1 sentry, spikes | 5 | 41 |
+| 7 | Spike Garden | 4 | 2 chasers, 1 sentry, spikes | 5 | 45 |
+| 8 | The Crossing | 3 | 1 chaser, 3 sentries | 5 | 49 |
+| 9 | The Vault | 4 | 1 chaser, 3 sentries | 5 | 51 |
+| 10 | Four Corners | 4 | 1 chaser, 2 sentries | 5 | 54 |
+| 11 | Glass Jaw | 4 | 1 chaser, 2 sentries | 4 | 60 |
+| 12 | Abyssal Crown | 5 | 1 chaser, 2 sentries | 6 | 63 |
 
-Pars are the solver's minimum-turn lines (A* over position + HP + shards/key + enemy state + turn phase), verified by `tests/bot.js`. Solver difficulty strictly increases across the three floors.
+Pars are the solver's minimum-turn lines (A* over position + HP + shards/key + enemy state + turn phase), verified by `tests/bot.js`. Solver difficulty strictly increases across the twelve floors.
 
 ## Tech
 
@@ -55,11 +64,11 @@ npm run screenshots   # size sweep at 1280x720 / 2560x1080 / 1080x2340 — inspe
 npm run serve         # local dev server on port 8943
 ```
 
-Anti-slop gates (`tests/bot.js`): the solver bot clears all 3 floors through the public `stepPlayer` hook in exactly par turns; no-input, spam-one-action and random-step bots (50 seeds/floor) never win.
+Anti-slop gates (`tests/bot.js`): the solver bot clears all 12 floors through the public `stepPlayer` hook in exactly par turns; no-input, spam-one-action and random-step bots (50 seeds/floor) never win.
 
 ## Version
 
-v0.1.0 — M1 core (local tree; see `docs/DEVLOG.md`).
+v0.2.0 — M2 floor craft: 12 hand-crafted floors (local tree; see `docs/DEVLOG.md`).
 
 ## License
 

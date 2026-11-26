@@ -1,4 +1,4 @@
-// Neon Abyss v0.1.0 — Three.js renderer + menus + game feel.
+// Neon Abyss v0.2.0 — Three.js renderer + menus + game feel.
 // The simulation lives in physics.js (pure, no DOM); this file owns
 // the 3D scene, the screen stack, input, Web Audio SFX/music and
 // the feel tiers. Grid (x east, y south) maps to world (x east,
