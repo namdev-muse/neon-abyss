@@ -1,9 +1,9 @@
-// Neon Abyss v0.1.0 — headless browser render check.
+// Neon Abyss v0.2.0 — headless browser render check.
 // Serves the game dir over local HTTP, loads it in a headless
 // browser, and asserts the M1 core, by hook and by eye:
 //   - the menu renders over a LIVE 3D demo (the solver plays floor
 //     1 behind the menu), with no version/engine text anywhere the
-//     player can see, one clear primary Play action, and 3 floor
+//     player can see, one clear primary Play action, and 12 floor
 //     cards
 //   - Play starts floor 1 with the HUD; stepping moves the delver
 //     ON SCREEN, advances the turn, and the chaser visibly responds
@@ -139,9 +139,9 @@ try {
     const b = document.getElementById('btn-play');
     return b && !b.classList.contains('hidden') && b.textContent.includes('Play');
   }));
-  check('no version text on the player-facing menu', !/v0\.1\.0|0\.1\.0/.test(menuText), menuText.slice(0, 200));
+  check('no version text on the player-facing menu', !/v0\.2\.0|0\.2\.0/.test(menuText), menuText.slice(0, 200));
   check('no engine text on the player-facing menu', !/three\.js|canvas 2d|webgl/i.test(menuText));
-  check('menu lists 3 floors', await page.evaluate(() => window.__abyss.floors.length === 3));
+  check('menu lists 12 floors', await page.evaluate(() => window.__abyss.floors.length === 12));
   const demo1 = await page.evaluate(() => window.__abyss.info());
   check('live demo delver exists behind the menu', demo1.phase === 'menu' && demo1.x !== null, JSON.stringify(demo1));
   await page.waitForTimeout(4000);
@@ -155,8 +155,8 @@ try {
   // --- floor select ---------------------------------------------------------
   await page.click('#btn-floors');
   await page.waitForFunction(() => !document.getElementById('floors').classList.contains('hidden'), null, { timeout: 5000 });
-  check('floor select shows 3 floor cards', await page.evaluate(() => document.querySelectorAll('#floor-grid .track-card').length === 3));
-  check('floor 1 unlocked, floors 2-3 locked on a fresh save', await page.evaluate(() => {
+  check('floor select shows 12 floor cards', await page.evaluate(() => document.querySelectorAll('#floor-grid .track-card').length === 12));
+  check('floor 1 unlocked, floors 2-12 locked on a fresh save', await page.evaluate(() => {
     const cards = [...document.querySelectorAll('#floor-grid .track-card')];
     return !cards[0].disabled && cards.slice(1).every((c) => c.disabled);
   }));
@@ -312,9 +312,9 @@ try {
   await page3.evaluate(() => window.__abyss.autopilot(true));
   await page3.waitForFunction(() => window.__abyss.state.phase === 'complete', null, { timeout: 240000 });
   check('autopilot clears floor 3 (all shards + key + exit)', await page3.evaluate(() => window.__abyss.state.run.phase === 'won'));
-  check('last-floor complete screen hides Next, titles All Floors Clear', await page3.evaluate(() =>
-    document.getElementById('btn-next').classList.contains('hidden') &&
-    document.getElementById('complete-title').textContent === 'All Floors Clear'));
+  check('mid-game complete screen shows Next, titles Floor Cleared', await page3.evaluate(() =>
+    !document.getElementById('btn-next').classList.contains('hidden') &&
+    document.getElementById('complete-title').textContent === 'Floor Cleared'));
   await page3.screenshot({ timeout: 120000, path: path.join(SHOTS_DIR, 'floor3-1280x720.png') });
   console.log('render-check: floor 3 shot captured');
   await context3.close();

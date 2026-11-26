@@ -1,4 +1,4 @@
-// Neon Abyss v0.1.0 — smoke tests for the pure sim (physics.js).
+// Neon Abyss v0.2.0 — smoke tests for the pure sim (physics.js).
 // Run: node tests/smoke.js
 import {
   VERSION, FLOORS, floorById, createRun, startRun, stepPlayer, solve,
@@ -16,11 +16,11 @@ function check(name, cond, extra) {
 }
 
 console.log('smoke: Neon Abyss ' + VERSION);
-check('VERSION is 0.1.0', VERSION === '0.1.0');
+check('VERSION is 0.2.0', VERSION === '0.2.0');
 check('enemy stats defined (chaser 2 HP, sentry 1 HP)', ENEMY_STATS.chaser.hp === 2 && ENEMY_STATS.sentry.hp === 1);
 
 // --- floor data sanity --------------------------------------------------------
-check('3 floors defined', FLOORS.length === 3);
+check('12 floors defined', FLOORS.length === 12);
 check('solver pars strictly increasing (difficulty curve)',
   FLOORS.every((f, i) => i === 0 || f.parTurns > FLOORS[i - 1].parTurns),
   FLOORS.map((f) => f.parTurns).join(','));
@@ -190,7 +190,7 @@ check('floorById returns null for a bad id', floorById(99) === null);
   check('HP 0 loses the floor with reason hp', run.phase === 'lost' && run.loseReason === 'hp');
 }
 {
-  // Full solution replay through the public hook (all 3 floors).
+  // Full solution replay through the public hook (all 12 floors).
   for (const f of FLOORS) {
     const run = startRun(f.id);
     const sol = solve(f);
